@@ -1,5 +1,5 @@
 /* Hallmark · shape: Conversational FAQ · genre: editorial · theme: Hedgerow (deal 3/3, seed casa-fotos-familiar-villa-6756·90f5cb53·2026-11-30·r0) · job: visit · draw: 8e1775
- * hero: Stage · nav: slab · footer: statement · imagery: photographs (the shop's own, from its Instagram) · signature: the 15 de Zoe portrait, sparkler lit, beside "Desde 1931" · hedgerow: sloe (accent straw, nudged to the logo's yellow)
+ * hero: Stage · nav: slab · footer: statement · imagery: photographs (the shop's own, from its Instagram) · signature: the 15 de Zoe portrait, sparkler lit, beside "Desde 1931" · hedgerow: custom colourway, the logo's black and yellow (owner's request)
  * axes: dark/high-contrast-serif/chromatic-green · posture: drenched · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the rail repeats photo cards, so the FAQ and the cream statement carry no pictures */
 /* waive: theme motion "no growth": the owner's demo brief asks small cards to lift and glow on hover and tap */
@@ -18,7 +18,7 @@ img { display: block; max-width: 100%; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border: 1.5px solid var(--color-accent); border-radius: var(--radius-pill); padding: var(--space-sm) var(--space-lg); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 700; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
 .btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
 .btn--primary:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); }
-.btn--primary:active { background: var(--color-accent-deep); border-color: var(--color-accent-deep); color: var(--color-ink); }
+.btn--primary:active { background: var(--color-accent-2); border-color: var(--color-ink); }
 .btn--secondary { background: transparent; color: var(--color-accent); }
 .btn--secondary:hover { background: color-mix(in oklab, var(--color-accent) 14%, transparent); }
 .btn--secondary:active { background: color-mix(in oklab, var(--color-accent) 24%, transparent); }
@@ -87,10 +87,10 @@ figcaption { font-size: var(--text-xs); color: var(--color-muted); margin-top: v
 .faq details p { padding-bottom: var(--space-lg); max-width: 52ch; }
 
 /* cream statement */
-.band--cream { background: var(--color-ink); color: var(--color-paper); }
+.band--cream { background: var(--color-accent); color: var(--color-accent-ink); }
 .band--cream .container { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-2xl); align-items: end; }
 .band--cream h2 { color: var(--color-paper); font-size: var(--text-display-s); max-width: 16ch; }
-.band--cream p { color: color-mix(in oklab, var(--color-paper) 80%, var(--color-ink)); }
+.band--cream p { color: var(--color-accent-ink); }
 .band--cream .anio { font-family: var(--font-display); font-size: var(--text-display); color: var(--color-accent-deep); line-height: 1; font-variant-numeric: lining-nums; }
 
 /* visitar */
@@ -102,7 +102,7 @@ figcaption { font-size: var(--text-xs); color: var(--color-muted); margin-top: v
 .franja .dias { color: var(--color-ink); font-weight: 500; }
 .franja .horas { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-ink); font-variant-numeric: lining-nums tabular-nums; }
 .franja .horas span { display: block; text-align: right; }
-.mapa { border: var(--rule-hair) solid var(--color-rule); aspect-ratio: 4 / 3; width: 100%; height: auto; filter: grayscale(0.3); }
+.mapa { border: var(--rule-hair) solid var(--color-rule); aspect-ratio: 4 / 3; width: 100%; height: auto; filter: grayscale(1); }
 .direccion { margin-top: var(--space-md); font-size: var(--text-sm); }
 
 /* footer: statement */
