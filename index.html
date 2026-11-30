@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 
@@ -43,9 +43,16 @@
           <dt>Sábados</dt><dd>8:30 a 12:30</dd>
         </dl>
       </div>
-      <figure class="hero-foto">
-        <img src="img/quince-zoe.jpg" alt="Zoe soplando la bengala de su torta de quince, con vestido celeste y corona" width="1080" height="1440" fetchpriority="high">
-        <figcaption>Los 15 de Zoe.</figcaption>
+      <figure class="hero-foto" aria-label="Algunos de nuestros trabajos">
+        <ul class="carrusel">
+          <li class="activa"><img src="img/quince-zoe.jpg" alt="Zoe soplando la bengala de su torta de quince" style="object-position:50% 30%" width="1080" height="1440" fetchpriority="high"><span class="pie-foto">Los 15 de Zoe.</span></li>
+          <li><img src="img/comunion-estudio.jpg" alt="Nene de comunión en el set del estudio" style="object-position:50% 40%" width="1080" height="1440" loading="lazy"><span class="pie-foto">Comunión, en el estudio.</span></li>
+          <li><img src="img/cumple-neon.jpg" alt="Nena de nueve años con alas de neón" style="object-position:50% 35%" width="1080" height="1440" loading="lazy"><span class="pie-foto">Un cumple de 9, con neón.</span></li>
+          <li><img src="img/estudio-dos-anios.jpg" alt="Nena de dos años en el set con caballito" style="object-position:40% 50%" width="1080" height="1440" loading="lazy"><span class="pie-foto">Sus 2 añitos, en el estudio.</span></li>
+          <li><img src="img/quince-zoe-vestido.jpg" alt="Zoe sentada con su vestido celeste" style="object-position:50% 35%" width="1080" height="1440" loading="lazy"><span class="pie-foto">Zoe, la previa.</span></li>
+          <li><img src="img/cumple-80.jpg" alt="Señora cumpliendo 80 frente a su torta" style="object-position:50% 35%" width="1080" height="1440" loading="lazy"><span class="pie-foto">Los 80, con toda la familia.</span></li>
+          <li><img src="img/estudio-papa-hija.jpg" alt="Papá con su hija sobre los hombros" style="object-position:62% 40%" width="1080" height="1440" loading="lazy"><span class="pie-foto">Papá e hija, fondo celeste.</span></li>
+        </ul>
       </figure>
     </div>
   </section>
@@ -53,7 +60,7 @@
   <section class="seccion destacado" aria-labelledby="t-comunion">
     <div class="container">
       <div>
-        <h2 class="pregunta" id="t-comunion">¿Toma la comunión este año?</h2>
+        <h2 class="pregunta" id="t-comunion">¿Tu hijo toma la comunión este año?</h2>
         <p class="respuesta">Tenemos el set armado en el estudio. Y si querés, también vamos a la iglesia.</p>
         <div class="acciones">
           <a class="btn btn--primary" href="https://wa.me/5493400474108?text=Hola!%20Quer%C3%ADa%20consultar%20por%20fotos%20de%20comuni%C3%B3n" target="_blank" rel="noopener">Consultar por comunión</a>
@@ -134,10 +141,21 @@
       <div>
         <h2 class="pregunta" id="t-visitar">¿Cuándo te podés acercar?</h2>
         <div class="horario">
-          <h3>Horario de atención</h3>
-          <div class="franja"><span class="dias">Lunes a viernes</span><span class="horas"><span>8:30 a 12:30</span><span>16:30 a 20</span></span></div>
-          <div class="franja"><span class="dias">Sábados</span><span class="horas">8:30 a 12:30</span></div>
-          <div class="franja"><span class="dias">Domingos</span><span class="horas">No atendemos</span></div>
+          <ol class="semana" aria-label="Días de atención: lunes a sábado">
+            <li>L</li><li>M</li><li>M</li><li>J</li><li>V</li><li>S</li><li class="no">D</li>
+          </ol>
+          <div class="turnos">
+            <div class="turno">
+              <h3>Lunes a viernes</h3>
+              <p class="tramo"><span class="parte">Mañana</span><span class="hora">8:30<span class="a">a</span>12:30</span></p>
+              <p class="tramo"><span class="parte">Tarde</span><span class="hora">16:30<span class="a">a</span>20:00</span></p>
+            </div>
+            <div class="turno">
+              <h3>Sábados</h3>
+              <p class="tramo"><span class="parte">Mañana</span><span class="hora">8:30<span class="a">a</span>12:30</span></p>
+              <p class="nota">Domingos no atendemos.</p>
+            </div>
+          </div>
         </div>
         <div class="acciones">
           <a class="btn btn--primary" href="https://wa.me/5493400474108?text=Hola%20Foto%20Manzino!%20Quer%C3%ADa%20hacer%20una%20consulta" target="_blank" rel="noopener">Escribir por WhatsApp</a>
@@ -167,6 +185,16 @@
 <a class="btn btn--primary wa-flotante" href="https://wa.me/5493400474108?text=Hola%20Foto%20Manzino!%20Quer%C3%ADa%20hacer%20una%20consulta" target="_blank" rel="noopener">WhatsApp</a>
 
 <script>
+(function () {
+  var fotos = document.querySelectorAll('.carrusel > li');
+  if (fotos.length < 2) return;
+  var i = 0;
+  setInterval(function () {
+    fotos[i].classList.remove('activa');
+    i = (i + 1) % fotos.length;
+    fotos[i].classList.add('activa');
+  }, 5000);
+})();
 document.querySelectorAll('.tarjeta').forEach(function (t) {
   t.addEventListener('touchstart', function () {
     document.querySelectorAll('.tarjeta.tocada').forEach(function (o) { o.classList.remove('tocada'); });
