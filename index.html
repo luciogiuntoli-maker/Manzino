@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -193,7 +193,7 @@
     fotos[i].classList.remove('activa');
     i = (i + 1) % fotos.length;
     fotos[i].classList.add('activa');
-  }, 5000);
+  }, 1500);
 })();
 document.querySelectorAll('.tarjeta').forEach(function (t) {
   t.addEventListener('touchstart', function () {
